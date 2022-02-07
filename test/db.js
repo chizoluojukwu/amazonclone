@@ -1,11 +1,10 @@
 let dbVersion = 1.0;
 let db;
-// const picture = document.getElementById("picture");
 const request = indexedDB.open("userInfo");
 
 const createObjectStore = (database) => {
     console.log('Creating ObjectStore');
-    database.createObjectStore('user', {autoIncrement: true});
+    database.createObjectStore('user', {keyPath: "userInfo", autoIncrement: true});
 }
 
 
@@ -18,28 +17,19 @@ request.onsuccess = (event) => {
     db = request.result;
 
     db.onerror = (event) => {
-        console.log(event, 'Error creating/accessing IndexedDB database');
+        console.error(event.target.error, 'Error creating/accessing IndexedDB database');
     }
 
         
     console.log(db.version, dbVersion);    
-    // createObjectStore(db)
-    // getImageFile();
 }
 
 request.onupgradeneeded = (event) => {
     let db = event.target.result;
     
-    // db.onerror = function(error) {
-    //     console.log(error.stack)
-    // };
-    
     createObjectStore(db)
     
-    // getImageFile()
     console.log("making new database?") 
-
-    // createObjectStore(event.target.result)
 }
 
 export const storeUserInfo = (userInfo) => {
@@ -47,8 +37,7 @@ export const storeUserInfo = (userInfo) => {
     // Open a transaction
     const transaction = db.transaction(['user'], 'readwrite');
     const store = transaction.objectStore('user');
-
-    store.add(userInfo, "user");
+    store.add(userInfo);
     
     store.oncomplete = function(event) { 
         console.log('Successfully stored user info')
@@ -58,4 +47,9 @@ export const storeUserInfo = (userInfo) => {
         console.error('Error store user info ' + event.target.errorCode)
     }
     // userInfo
-} 
+};
+
+export const randomId = () => {
+    const uint32 = window.crypto.getRandomValues(new Uint32Array(1))[0];
+    return uint32.toString(16);
+}
