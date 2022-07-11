@@ -1,24 +1,14 @@
 import "./Product.css"
-import { useStateValue } from "../../reducer/StateProvider";
+import { useDispatch } from "react-redux";
+import { addToBasketAction } from "../../store/actions/basket";
 
 const Product = ({ id, title, image, price, rating, toBasket, fromBasket}) => {
-    const [{ basket }, dispatch] = useStateValue();
-
-
+    const dispatch = useDispatch();
+    
     const addToBasket = () => {
         // dispatch the item into the data layer
         // totally did yoink this comment
-
-        dispatch({
-            type: 'ADD_TO_BASKET',
-            item: {
-                id: id,
-                title: title,
-                image: image,
-                price: price,
-                rating: rating
-            },
-        });
+        dispatch(addToBasketAction(id, title, image, price, rating))
     }
 
     // const removeFromBasket = () => {

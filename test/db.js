@@ -1,10 +1,10 @@
-let dbVersion = 1;
+let dbVersion = 3;
 let db;
 const request = indexedDB.open("userInfo", dbVersion);
 
-const createObjectStore = (database, data) => {
+const createObjectStore = (database, { name, options}) => {
     console.log('Creating ObjectStore');
-    database.createObjectStore(data.name, data.options);
+    database.createObjectStore(name, options);
 }
 
 
@@ -33,16 +33,16 @@ request.onupgradeneeded = (event) => {
     let newDb = event.target.result;
     console.log(`Old version ${event.oldVersion} and New version ${event.newVersion}`)
     
-    if(event.oldVersion < 1) { 
+    if(event.oldVersion < 3) { 
         let data = {
-            name: 'user', 
+            name: 'hashPassword', 
             options: {
                 keyPath: "userInfo", 
                 autoIncrement: true
             }
         }
-        createObjectStore(newDb, data)
-        console.log('needs to update to version 2')
+        createObjectStore(newDb, { name: data.name, ...data.options })
+        console.log('needs to update to version 3')
     }
 
     // if(event.oldVersion < 2) {

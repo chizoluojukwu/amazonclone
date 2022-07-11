@@ -1,9 +1,8 @@
-export const initialState = {
+const initialState = {
     basket: [],
 };
 
-const reducer = (state, action) => {
-    console.log(action)
+const basketReducer = (state = initialState, action) => {
     switch (action.type) {
         case 'ADD_TO_BASKET':
             console.log(action.item)
@@ -34,4 +33,4 @@ const reducer = (state, action) => {
     };
 };
 
-export default reducer;
+export default basketReducer;

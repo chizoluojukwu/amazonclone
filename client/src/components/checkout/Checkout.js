@@ -1,35 +1,43 @@
 import { useEffect, useState } from "react";
+import { useSelector, useDispatch } from "react-redux";
 
 import Subtotal from "../subtotal/Subtotal";
 import classes from "./Checkout.module.css"
-import { useStateValue } from "../../reducer/StateProvider";
 import CheckoutProduct from "./CheckoutProduct";
 
 const Checkout = () => {
-    const [{ basket }, dispatch] = useStateValue();
+    const dispatch = useDispatch();
     const [price, setPrice] = useState(0);
+    const user = useSelector(state => state.auth.user)
+    const basket = useSelector(state => state.basket.basket)
+    console.log(basket.length)
+
     // console.log(basket.map((i, j) => {
     //     return i.title
     // }))
     // console.log(basket)
 
-    const totalPrice = () => {
-        let p = ['price']
-        return basket
-            .map((priceProp) => {
-                // console.log(priceProp[p]);
-                return priceProp[p]
-            })
-            .reduce((prev, curr) => {
-                return (prev + curr)
-            })
-    }
-
+    
     useEffect(() => {
+        const totalPrice = () => {
+            let p = ['price']
+            return basket.map((priceProp) => {
+                    // console.log(priceProp[p]);
+                    return priceProp[p]
+                }).reduce((prev, curr) => {
+                    return (prev + curr)
+                })
+        }
         basket.length > 0 ? setPrice(totalPrice()) : setPrice(0);
-    })
+    }, [basket])
+
     console.log(price)
     // console.log(totalPrice())
+// console.log(basket.basket)
+//     basket.basket.map((item, i) => {
+//         console.log(item)
+//     })
+
     return (
         <div className={classes.checkout}>
             <div className="checkout__left">
@@ -40,6 +48,7 @@ const Checkout = () => {
                 />
 
                 <div>
+                    <h3>Hello, {user ? user.email : 'Guest'}</h3>
                     <h2 className={classes.checkout__title}>Your shopping Basket</h2>
 
                     {/* {basket.map((i, j) => { */}
@@ -61,9 +70,7 @@ const Checkout = () => {
                         image="https://images-na.ssl-images-amazon.com/images/I/51Zymoq7UnL._SX325_BO1,204,203,200_.jpg"
                         price={37.99}
                         rating={3} /> */}
-
-                    {basket
-                        .map((item, i) => {
+                    {/*typeof basket === Array &&*/ basket.map((item, i) => {
                             return <CheckoutProduct
                                 key={i}
                                 id={item.id}
@@ -72,6 +79,7 @@ const Checkout = () => {
                                 price={item.price}
                                 rating={item.rating} />
                         })}
+
                 </div>
 
             </div>

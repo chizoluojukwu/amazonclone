@@ -1,15 +1,12 @@
 import "./CheckoutProduct.css"
-import { useStateValue } from "../../reducer/StateProvider";
+import { useDispatch } from "react-redux";
+
+import { removeFromBasketAction } from "../../store/actions/basket";
 
 const CheckoutProduct = ({ id, title, image, price, rating = 1 }) => {
-    const [{ basket }, dispatch] = useStateValue();
-
-    const removeFromBasket = () => {
-        dispatch({
-            type: 'REMOVE_FROM_BASKET',
-            id: id
-        })
-    }
+    const dispatch = useDispatch();
+    
+    const removeFromBasket = () => dispatch(removeFromBasketAction(id))
 
     return (
         <div className="checkoutProduct">

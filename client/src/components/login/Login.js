@@ -2,9 +2,8 @@ import { Link, useNavigate } from "react-router-dom";
 import { useState } from "react";
 import { useSelector, useDispatch } from "react-redux"
 
-import * as api from "../api/api.js"
 import Input from "../input/Input";
-import { login, register } from "../../actions/auth.js"
+import { login, register, GetAccessTokenAction, GetUserDetail } from "../../store/actions/auth.js"
 
 import "./Login.css"
 
@@ -17,7 +16,8 @@ const Login = () => {
     const [showPassword, setShowPassword] = useState(false)
     const signIn = async (e) => {
         e.preventDefault()
-       dispatch(login(form, navigate))
+        dispatch(login(form, navigate))
+        dispatch(GetUserDetail())
     }
 
     const signUp = (e) => {

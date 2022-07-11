@@ -1,42 +1,40 @@
 import express from "express";
-import * as fs from 'fs';
 import cors from "cors";
-import path from "path";
+import cookieParser from "cookie-parser";
 
-import AddToDataBase from "./db/AddToDataBase.js"
+import router from "./routes/routes.js";
+import pool from "./model/mariadb.server.js"
+
+let conn;
+try {
+    console.log('Connecting to database...\n\n\n\n')
+    conn = await pool.getConnection()
+    console.log('Connected to database')
+} catch (err) {
+    throw new Error(err)
+} finally {
+    if(conn) conn.end();
+}
 
 const app = express()
 
+
 app.use(cors({
-    origin: '*'
+    origin: 'http://localhost:3000',
+    credentials: true,
 }))
+
+// app.use((req, res, next) => {
+//     res.header('Access-Control-Allow-Credentials', true)
+//     next()
+// })
 
 app.use(express.json())
 app.use("/indexdbtest", express.static("../test"))
 
-app.post("/registerUser", (req, res) => {
-    const { email, password } = req.body;
-    console.log(email, password);
-    // AddToDataBase({ user: { email, password } }, (err, data) => {
-    //     if (err) return console.log(err)
-        res.status(200).json({ success: true })
-    // })
-})
+app.use(cookieParser())
 
-app.post("/loginUser", (req, res) => {
-    const { email, password } = req.body;
-    console.log(email, password);
-    // AddToDataBase({ user: { email, password } }, (err, data) => {
-    //     if (err) return console.log(err)
-        res.status(200).json({ success: true })
-    // })
-})
-
-// app.get("/indexdbtest", (req, res) => {
-//     res.sendFile("/test/index.html", (err) => {
-//         if(err) console.error(err)
-//     })
-// })
+app.use(router)
 
 const server = app.listen(5000, () => console.log('Server is running on port 5000'))
 

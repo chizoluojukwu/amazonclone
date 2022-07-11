@@ -1,19 +1,36 @@
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { Search, ShoppingBasket } from "@mui/icons-material";
-import { useEffect } from "react";
-import { useSelector } from "react-redux"
+import { useEffect, useState } from "react";
+import { useDispatch, useSelector } from "react-redux"
 
+// TODO: Refractor code
 import classes from "./Header.module.css"
 import Option from "./Option";
-import { useStateValue } from "../../reducer/StateProvider";
+import { logout } from "../api/api";
 
+// TODO: Add action functions when handling logout and sign in
+// TODO: Reference access token not refresh token
 const Header = () => {
-    const [{ basket }, dispatch] = useStateValue();
-    // const token = useSelector(state => state.token)
-
+    const dispatch = useDispatch();
+    const basket = useSelector(state => state.basket.basket)
+    const user = useSelector(state => state.auth.user)
+    const navigate = useNavigate();
+    // console.log(user)
+    // const [userInfo, setUserInfo] = useState('')
+    
     // useEffect(() => {
-    //     console.log(token)        
-    // }, [token])
+    //     console.log(user)
+    //     // setUserInfo(user.email)
+    // })
+    
+    const handleLogout = async () => {
+        try {
+            await logout();
+            navigate("/", { replace: true })
+        } catch (err) {
+            console.error(err)
+        } 
+    }
 
     return (
         <div className={classes.header}>
@@ -33,9 +50,17 @@ const Header = () => {
             </div>
 
             <div className={classes.header__nav}>
-                <Link to='/login'>
-                    <Option optionOne='Hello Guest' optionTwo='Sign In' />
-                </Link>
+                {
+                    user.email 
+                    ?
+                    <Link to="/" onClick={handleLogout}>
+                        <Option optionOne={ user.email } optionTwo='Logout' />
+                    </Link>
+                    : 
+                    <Link to='/login'>
+                        <Option optionOne='Hello Guest' optionTwo='Sign In' />
+                    </Link>
+                }
                 <Option optionOne='Returns' optionTwo='& Orders' />
                 <Option optionOne='Your' optionTwo='Prime' />
             </div>
