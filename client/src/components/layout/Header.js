@@ -1,5 +1,7 @@
 import { Link } from "react-router-dom";
 import { Search, ShoppingBasket } from "@mui/icons-material";
+import { useEffect } from "react";
+import { useSelector } from "react-redux"
 
 import classes from "./Header.module.css"
 import Option from "./Option";
@@ -7,6 +9,11 @@ import { useStateValue } from "../../reducer/StateProvider";
 
 const Header = () => {
     const [{ basket }, dispatch] = useStateValue();
+    // const token = useSelector(state => state.token)
+
+    // useEffect(() => {
+    //     console.log(token)        
+    // }, [token])
 
     return (
         <div className={classes.header}>

@@ -1,60 +1,32 @@
 import { Link, useNavigate } from "react-router-dom";
 import { useState } from "react";
+import { useSelector, useDispatch } from "react-redux"
+
+import * as api from "../api/api.js"
+import Input from "../input/Input";
+import { login, register } from "../../actions/auth.js"
 
 import "./Login.css"
 
+const initialState = { email: '', password: '' }
 
 const Login = () => {
+    const dispatch = useDispatch()    
     const navigate = useNavigate();
-    const [email, setEmail] = useState('');
-    const [password, setPassword] = useState('');
-
-    const signIn = (e) => {
+    const [form, setForm] = useState(initialState);
+    const [showPassword, setShowPassword] = useState(false)
+    const signIn = async (e) => {
         e.preventDefault()
-        let data = {
-            email: email,
-            password: password
-        }
-        fetch('http://localhost:5000/loginUser', {
-            method: 'POST',
-            body: JSON.stringify(data),
-            headers: {
-                'Content-Type': 'application/json'
-            }
-        })
-            .then((res) => res.json())
-            .then(data => {
-                // definetly not ideal
-                if (data) {
-                    navigate("/", {
-                        replace: true
-                    });
-                }
-            });
+       dispatch(login(form, navigate))
     }
 
-    const register = (e) => {
-        let data = {
-            email: email,
-            password: password
-        }
-        fetch('http://localhost:5000/registerUser', {
-            method: 'POST',
-            body: JSON.stringify(data),
-            headers: {
-                'Content-Type': 'application/json'
-            }
-        })
-            .then((res) => res.json())
-            .then(data => {
-                // definetly not ideal
-                if (data) {
-                    navigate("/", {
-                        replace: true
-                    });
-                }
-            });
+    const signUp = (e) => {
+        dispatch(register(form, navigate))        
     };
+
+    const handleChange = e => setForm({ ...form, [e.target.name]: e.target.value })
+
+    const handleShowPassword = () => setShowPassword(prevPassword => !prevPassword)
 
     return (
         <div className="login">
@@ -69,19 +41,19 @@ const Login = () => {
                 <h1>Sign In</h1>
                 <form>
                     <h5>E-mail</h5>
-                    <input type='text' value={email} onChange={e => setEmail(e.target.value)} />
+                    <Input name='email' type='email' handleChange={handleChange} />
 
                     <h5>Password</h5>
-                    <input type='password' value={password} onChange={e => setPassword(e.target.value)} />
-
-                    <button onClick={signIn} className="login__signInButton">Sign In</button>
+                    <Input name='password' type={showPassword ? 'text' : 'password'} handleChange={handleChange} handleShowPassword={handleShowPassword} />
+                    
+                    <button type="button" onClick={signIn} className="login__signInButton">Sign In</button>
                 </form>
 
                 <p>By signing-in you agree to the AMAZON FAKE CLONE Conditions of Use & Sale. Please
                     see our Privacy Notice, our Cookies Notice and our Interest-Based Ads Notice.
                 </p>
 
-                <button className="login__registerButton" onClick={register}>Create your Amazon Account</button>
+                <button className="login__registerButton" onClick={signUp}>Create your Amazon Account</button>
 
             </div>
 
