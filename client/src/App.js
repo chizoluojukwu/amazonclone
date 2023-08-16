@@ -1,28 +1,74 @@
-import { Route, Routes } from 'react-router-dom';
+import { Link, Navigate, Outlet, Route, RouterProvider, Routes, createBrowserRouter } from 'react-router-dom';
 import { useEffect } from 'react';
+// import { useNavigate } from "react-router-dom"
 
 import './App.css';
 import Checkout from './components/checkout/Checkout';
-import Header from './components/layout/Header';
-import Home from './components/pages/Home';
+import Home from './components/home/Home';
 import Login from './components/login/Login';
-import { useInitialize } from "./hooks/useInitialize"
+import { useDispatch, useSelector } from 'react-redux';
+import Header from './components/layout/Header';
+import Register from './components/register/Register';
+
+import { getuserloader } from './loaders/GetUserLoader';
+
+
 
 const App = () => {
-  const initialize = useInitialize()
-  useEffect(() => {
-    initialize();
-  }, [])
+  const dispatch = useDispatch()
+
+  const isLogged = useSelector(state => state.auth?.isLogged)
+  console.log(isLogged)
+
+  const router = createBrowserRouter([
+    {
+      path: "/",
+
+      element: [<Header />, <Home />],
+      loader: getuserloader(dispatch)
+    },
+    {
+      path: "/checkout",
+      element: [<Header />, <Checkout />],
+      
+    },
+
+    {
+      path: "/login",
+      element: <Login />
+    },
+
+    {
+      path: "/register",
+      element: <Register />         
+    }
+
+  ])
+
+
+
+
   return (
-    <div className='app'>
-      <Routes>
-        {/* <Route path='/' element={<Header/>}/> */}
-        <Route path='/' element={[<Header key={1}/>, <Home key={2} />]}/>
-        <Route path='/checkout' element={[<Header key={1}/>, <Checkout key={2} />]} />
-        <Route path='/login' element={[<Login />]} />        
-      </Routes>
-    </div>
-  );
+    // <>
+
+    <RouterProvider router={router} />
+    // </>
+  )
+
+  // return (
+  //   // <Outlet />
+  //   <Routes>
+  //     <Route path='/' index element={<Home />} />
+  //     <Route path='checkout' element={<Checkout />} />
+  //     <Route path='/login' element={<Login />} />
+  //     <Route path='*' element={<h1>Not Found</h1>} />
+  //   </Routes>
+  // )
+
 }
 
+
+
 export default App;
+
+

@@ -1,6 +1,8 @@
 import React from 'react';
+import * as ReactDOM from 'react-dom';
 import ReactDOM from 'react-dom';
 import { BrowserRouter } from 'react-router-dom';
+
 
 // react-redux
 import { Provider } from "react-redux"
@@ -10,10 +12,8 @@ import './index.css';
 import App from './App';
 
 ReactDOM.render(
-  <BrowserRouter>
   <Provider store={store}>
-      <App />
-  </Provider>
-  </BrowserRouter>,
+    <App />
+  </Provider>,
   document.getElementById('root')
 )
