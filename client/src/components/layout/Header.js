@@ -1,4 +1,4 @@
-import { Link, useNavigate } from "react-router-dom";
+import { Link, Outlet, useNavigate, useLoaderData } from "react-router-dom";
 import { Search, ShoppingBasket } from "@mui/icons-material";
 import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux"
@@ -9,30 +9,33 @@ import Option from "./Option";
 import { logout } from "../api/api";
 
 // TODO: Add action functions when handling logout and sign in
-// TODO: Reference access token not refresh token
 const Header = () => {
     const dispatch = useDispatch();
+    const navigate = useNavigate();
+    
+    // const userStatus = useLoaderData();
     const basket = useSelector(state => state.basket.basket)
     const user = useSelector(state => state.auth.user)
-    const navigate = useNavigate();
     // console.log(user)
-    // const [userInfo, setUserInfo] = useState('')
-    
-    // useEffect(() => {
-    //     console.log(user)
-    //     // setUserInfo(user.email)
-    // })
+    const [userInfo, setUserInfo] = useState('')
+    // console.log(userStatus);
+    useEffect(() => {
+        console.log(user)
+        setUserInfo(user.email)
+        
+    }, [user]);
     
     const handleLogout = async () => {
         try {
             await logout();
-            navigate("/", { replace: true })
+            navigate("/")
         } catch (err) {
             console.error(err)
         } 
     }
 
     return (
+        <>
         <div className={classes.header}>
             <Link to='/'>
                 <img
@@ -50,17 +53,20 @@ const Header = () => {
             </div>
 
             <div className={classes.header__nav}>
+            {/* {console.log(typeof userInfo)} */}
                 {
-                    user.email 
+                    
+                    (userInfo /*&& typeof userInfo === String*/) 
                     ?
                     <Link to="/" onClick={handleLogout}>
-                        <Option optionOne={ user.email } optionTwo='Logout' />
+                        <Option optionOne={userInfo} optionTwo='Logout' />
                     </Link>
                     : 
                     <Link to='/login'>
                         <Option optionOne='Hello Guest' optionTwo='Sign In' />
                     </Link>
                 }
+                
                 <Option optionOne='Returns' optionTwo='& Orders' />
                 <Option optionOne='Your' optionTwo='Prime' />
             </div>
@@ -73,6 +79,7 @@ const Header = () => {
             </Link>
 
         </div>
+        </>
     );
 }
 

@@ -58,6 +58,8 @@
     border: 1px solid;
     margin-top: 5%;
     border-color: #a88734 #9c7e31 #846a29;
+    cursor: pointer;
+    
 }
 
 
@@ -68,4 +70,5 @@
     border: 1px solid;
     margin-top: solid;
     border-color: darkgray;
+    cursor: pointer;
 }

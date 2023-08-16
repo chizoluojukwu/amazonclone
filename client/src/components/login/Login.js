@@ -1,9 +1,9 @@
-import { Link, useNavigate } from "react-router-dom";
-import { useState } from "react";
+import { Link, Navigate, useNavigate } from "react-router-dom";
+import { useState, useEffect } from "react";
 import { useSelector, useDispatch } from "react-redux"
 
 import Input from "../input/Input";
-import { login, register, GetAccessTokenAction, GetUserDetail } from "../../store/actions/auth.js"
+import { login, register, GetUserDetail } from "../../store/actions/auth.js"
 
 import "./Login.css"
 
@@ -21,7 +21,8 @@ const Login = () => {
     }
 
     const signUp = (e) => {
-        dispatch(register(form, navigate))        
+        navigate("/register")
+        // dispatch(register(form, navigate))        
     };
 
     const handleChange = e => setForm({ ...form, [e.target.name]: e.target.value })
@@ -39,7 +40,7 @@ const Login = () => {
 
             <div className="login__container">
                 <h1>Sign In</h1>
-                <form>
+                <form >
                     <h5>E-mail</h5>
                     <Input name='email' type='email' handleChange={handleChange} />
 
@@ -53,7 +54,7 @@ const Login = () => {
                     see our Privacy Notice, our Cookies Notice and our Interest-Based Ads Notice.
                 </p>
 
-                <button className="login__registerButton" onClick={signUp}>Create your Amazon Account</button>
+                <button className="login__registerButton" onClick={signUp}>Sign Up</button>
 
             </div>
 

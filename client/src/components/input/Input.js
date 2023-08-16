@@ -10,7 +10,7 @@ const Input = ({ name, type, handleChange, handleShowPassword }) => {
             size="small"
             fullWidth
             onChange={handleChange}
-            InputProps={name === 'password' ?
+            InputProps={(name === 'password' || name === 'confirmPassword') ?
             {
                 endAdornment: (
                     <InputAdornment position="end">
